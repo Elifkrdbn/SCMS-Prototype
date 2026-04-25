@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SCMS Full Mockup</title>
+  <style>
+    :root {
+      --bg: #070914;
+      --panel: #101426;
+      --panel-2: #151a30;
+      --panel-3: #1a2038;
+      --text: #eef2ff;
+      --muted: #9ca7c7;
+      --line: rgba(255,255,255,0.07);
+      --purple: #7c5cff;
+      --purple-2: #9b86ff;
+      --green: #27d79b;
+      --red: #ff5d7a;
+      --orange: #ffb347;
+      --blue: #63a7ff;
+      --shadow: 0 18px 50px rgba(0,0,0,0.28);
+      --radius: 18px;
+      --radius-lg: 24px;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: radial-gradient(circle at top, #10152a 0%, var(--bg) 55%); color: var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body { min-height: 100vh; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    .app { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+    .sidebar { background: rgba(10, 13, 27, 0.88); border-right: 1px solid var(--line); padding: 28px 20px; position: sticky; top: 0; height: 100vh; backdrop-filter: blur(18px); }
+    .brand { padding: 10px 12px 22px; border-bottom: 1px solid var(--line); margin-bottom: 18px; }
+    .brand h1 { margin: 0; font-size: 28px; color: var(--purple-2); }
+    .brand p { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+    .nav { display: flex; flex-direction: column; gap: 8px; margin-top: 18px; }
+    .nav button { text-align:left; width:100%; padding: 12px 14px; border-radius: 14px; color: var(--muted); transition: 0.2s ease; font-size: 14px; background:none; border:none; cursor:pointer; }
+    .nav button:hover, .nav button.active { background: linear-gradient(90deg, rgba(124,92,255,0.18), rgba(124,92,255,0.06)); color: var(--text); box-shadow: inset 0 0 0 1px rgba(124,92,255,0.22); }
+    .edu-card { margin-top: 26px; padding: 16px; background: linear-gradient(180deg, rgba(124,92,255,0.14), rgba(124,92,255,0.04)); border: 1px solid rgba(124,92,255,0.16); border-radius: 18px; box-shadow: var(--shadow); }
+    .edu-card h3 { margin: 0 0 8px; font-size: 15px; }
+    .edu-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .main { padding: 28px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 22px; }
+    .topbar h2 { margin: 0; font-size: 28px; line-height: 1.1; }
+    .topbar p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+    .top-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .chip, .search, .field, .select { background: rgba(255,255,255,0.04); border: 1px solid var(--line); border-radius: 14px; color: var(--text); padding: 11px 14px; }
+    .search { min-width: 240px; color: var(--muted); }
+    .pages { display:none; }
+    .pages.active { display:block; }
+    .grid { display: grid; gap: 18px; }
+    .kpi-grid { grid-template-columns: repeat(4, 1fr); margin-bottom: 18px; }
+    .hero-grid { grid-template-columns: 1.25fr 0.95fr; margin-bottom: 18px; }
+    .double-grid { grid-template-columns: 1fr 1fr; }
+    .triple-grid { grid-template-columns: 1fr 1fr 1fr; margin-bottom: 18px; }
+    .bottom-grid { grid-template-columns: 1.15fr 0.85fr; }
+    .card { background: linear-gradient(180deg, rgba(22,28,52,0.94), rgba(14,18,34,0.94)); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+    .card.pad { padding: 18px; }
+    .section-title { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 14px; }
+    .section-title h3 { margin: 0; font-size: 19px; }
+    .section-title p { margin: 6px 0 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
+    .tiny-badge { padding: 8px 12px; border-radius: 999px; background: rgba(124,92,255,0.12); border: 1px solid rgba(124,92,255,0.24); color: #cbbcff; font-size: 12px; white-space: nowrap; }
+    .kpi h3 { margin: 0; color: var(--muted); font-size: 13px; font-weight: 600; }
+    .kpi .value { margin-top: 10px; font-size: 34px; font-weight: 800; letter-spacing: -0.8px; }
+    .delta { margin-top: 8px; display: inline-flex; align-items: center; gap: 8px; font-size: 12px; padding: 7px 10px; border-radius: 999px; background: rgba(255,255,255,0.04); color: var(--muted); }
+    .up { color: var(--green); } .down { color: var(--red); } .warn { color: var(--orange); }
+    .chart { height: 240px; border-radius: 18px; background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border: 1px solid rgba(255,255,255,0.04); padding: 18px; position: relative; overflow: hidden; }
+    .chart.small{height:180px;} .chart.tall{height:300px;}
+    .chart::before { content:""; position:absolute; inset:0; background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 100% 25%, 14.28% 100%; pointer-events:none; }
+    .line-svg { position:absolute; inset:0; width:100%; height:100%; z-index:1; }
+    .legend { position:absolute; left:18px; bottom:16px; z-index:2; display:flex; gap:16px; flex-wrap:wrap; color:var(--muted); font-size:12px; }
+    .legend span::before { content:""; display:inline-block; width:10px; height:10px; border-radius:999px; margin-right:8px; vertical-align:middle; }
+    .legend .sales::before { background: var(--purple); } .legend .profit::before { background: var(--green); } .legend .stock::before { background: var(--orange); } .legend .forecast::before { background: var(--blue); }
+    .alert-list,.stack,.assistant,.list { display:flex; flex-direction:column; gap:12px; }
+    .alert,.list-card,.note { border-radius: 18px; padding: 14px; border: 1px solid var(--line); background: rgba(255,255,255,0.02); }
+    .alert-head { display:flex; justify-content:space-between; gap:12px; align-items:center; margin-bottom:8px; }
+    .alert-head h4,.list-card h4 { margin:0; font-size:15px; }
+    .alert p,.meta,.note p { margin:0; color:var(--muted); font-size:13px; line-height:1.5; }
+    .pill,.status { font-size:11px; font-weight:700; padding:6px 10px; border-radius:999px; background: rgba(255,255,255,0.06); display:inline-block; }
+    .pill.red,.status.risk{ color: var(--red);} .pill.green,.status.normal{ color: var(--green);} .pill.orange,.status.warning{ color: var(--orange);} .pill.purple{ color:#cfbfff; }
+    .actions { display:flex; gap:10px; margin-top:14px; flex-wrap:wrap; }
+    .btn { border:none; cursor:pointer; padding:11px 14px; border-radius:14px; color:var(--text); background: rgba(255,255,255,0.05); border:1px solid var(--line); transition: transform .16s ease, background .16s ease; }
+    .btn:hover { transform: translateY(-1px); } .btn.primary { background: linear-gradient(135deg, var(--purple), #6645ff); border-color: rgba(124,92,255,.45);} .btn.ghost{background:transparent;}
+    .impact { margin-top:10px; display:flex; gap:10px; flex-wrap:wrap; }
+    .impact div { background: rgba(255,255,255,0.03); border:1px solid var(--line); padding:8px 10px; border-radius:12px; font-size:12px; color:var(--muted); }
+    .map-card { height:100%; min-height:340px; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; }
+    .bubble { position:absolute; width:112px; height:112px; border-radius:999px; display:flex; align-items:center; justify-content:center; flex-direction:column; text-align:center; font-size:12px; font-weight:700; box-shadow:0 10px 35px rgba(0,0,0,.24); }
+    .bubble span { font-weight:500; color:rgba(255,255,255,.78); margin-top:4px; }
+    .b1 { background: rgba(255,179,71,.18); border:2px solid var(--orange); top:52px; left:calc(50% - 56px); }
+    .b2 { background: rgba(255,93,122,.15); border:2px solid var(--red); bottom:52px; left:58px; }
+    .b3 { background: rgba(39,215,155,.14); border:2px solid var(--green); bottom:52px; right:58px; }
+    .connector { position:absolute; height:2px; background: linear-gradient(90deg, rgba(255,255,255,.08), rgba(255,255,255,.45)); transform-origin:left center; }
+    .c1 { width:130px; top:160px; left:160px; transform:rotate(32deg);} .c2{ width:130px; top:160px; right:160px; transform:rotate(-32deg);} .c3{ width:156px; bottom:106px; left:calc(50% - 78px); }
+    .sim-box { border-radius:18px; padding:14px; background: linear-gradient(180deg, rgba(99,167,255,.08), rgba(124,92,255,.06)); border:1px solid rgba(124,92,255,.16); margin-top:12px; }
+    .sim-row { display:flex; justify-content:space-between; gap:12px; padding:8px 0; font-size:13px; border-bottom:1px solid rgba(255,255,255,.05); } .sim-row:last-child { border-bottom:0; }
+    table { width:100%; border-collapse: collapse; margin-top:10px; overflow:hidden; border-radius:16px; } th, td { padding:12px 10px; text-align:left; border-bottom:1px solid rgba(255,255,255,.05); font-size:13px; } th { color: var(--muted); font-weight:600; } td { color:#e8ecff; }
+    .assistant .msg { padding:12px 14px; border-radius:16px; max-width:92%; font-size:13px; line-height:1.55; }
+    .msg.ai { background: rgba(255,255,255,.04); border:1px solid var(--line); color:var(--muted); } .msg.user { align-self:flex-end; background: rgba(124,92,255,.14); border:1px solid rgba(124,92,255,.24); }
+    .input-row { margin-top:8px; display:flex; gap:10px; } .input-row input { flex:1; background: rgba(255,255,255,.03); border:1px solid var(--line); border-radius:14px; color:var(--text); padding:12px 14px; }
+    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; } .field, .select { width:100%; }
+    .progress { display:flex; flex-direction:column; gap:12px; margin-top:10px; } .bar-row{display:grid; grid-template-columns:120px 1fr 50px; gap:12px; align-items:center; font-size:13px; color:var(--muted);} .bar{height:10px; border-radius:999px; background:rgba(255,255,255,.06); overflow:hidden;} .fill{height:100%; border-radius:999px;}
+    .tabs { display:flex; gap:10px; margin-bottom:14px; flex-wrap:wrap; } .tab { padding:9px 12px; border:1px solid var(--line); border-radius:12px; background:rgba(255,255,255,.03); color:var(--muted); } .tab.active{background:rgba(124,92,255,.14); color:var(--text); border-color:rgba(124,92,255,.24);}    
+    @media (max-width: 1180px) { .kpi-grid,.hero-grid,.double-grid,.triple-grid,.bottom-grid,.form-grid { grid-template-columns:1fr; } }
+    @media (max-width: 860px) { .app { grid-template-columns:1fr; } .sidebar { position:static; height:auto; } .main { padding:18px; } .topbar { flex-direction:column; align-items:flex-start; } .top-actions { width:100%; } .search { min-width:0; flex:1; width:100%; } }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <h1>SCMS</h1>
+        <p>Supply Chain Management</p>
+      </div>
+      <nav class="nav">
+        <button class="active" data-page="login">Login</button>
+        <button data-page="dashboard">Dashboard</button>
+        <button data-page="sku">SKU Management</button>
+        <button data-page="inventory">Inventory</button>
+        <button data-page="analytics">Analytics</button>
+        <button data-page="forecasting">Forecasting</button>
+        <button data-page="notifications">Notifications</button>
+        <button data-page="settings">Settings</button>
+        <button data-page="help">Help & Education</button>
+      </nav>
+      <div class="edu-card">
+        <h3>In-app education</h3>
+        <p>Each section has its own realistic mockup screen, so the system looks like a complete product rather than a single dashboard.</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section id="login" class="pages active">
+        <div class="topbar">
+          <div><h2>Login & Role Selection</h2><p>Secure access point for administrators, analysts, and operational users.</p></div>
+          <div class="top-actions"><div class="chip">Authentication required</div></div>
+        </div>
+        <div class="grid double-grid">
+          <div class="card pad">
+            <div class="section-title"><div><h3>Welcome Back</h3><p>Enter your credentials to access the SCMS platform.</p></div><div class="tiny-badge">Secure login</div></div>
+            <div class="form-grid">
+              <input class="field" placeholder="Work email" />
+              <input class="field" type="password" placeholder="Password" />
+            </div>
+            <div class="actions">
+              <button class="btn primary">Sign In</button>
+              <button class="btn">Single Sign-On</button>
+            </div>
+            <div class="note" style="margin-top:16px;"><p><strong>Security notice:</strong> Role-based access control limits each user to the modules relevant to their responsibilities.</p></div>
+          </div>
+          <div class="card pad">
+            <div class="section-title"><div><h3>Select Role Preview</h3><p>Users can enter with predefined access profiles.</p></div><div class="tiny-badge">Role-based UX</div></div>
+            <div class="stack">
+              <div class="list-card"><h4>Admin</h4><div class="meta">Manage users, permissions, and system settings.</div></div>
+              <div class="list-card"><h4>Business Analyst</h4><div class="meta">Access KPI dashboards, diagnostics, forecasting, and recommendations.</div></div>
+              <div class="list-card"><h4>Inventory Manager</h4><div class="meta">Track stock, monitor alerts, and update SKU/inventory records.</div></div>
+              <div class="list-card"><h4>Executive User</h4><div class="meta">View high-level insights, summaries, and prescriptive recommendations.</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="dashboard" class="pages">
+        <div class="topbar">
+          <div><h2>Executive Dashboard</h2><p>System status, KPI summary, insights, and top-priority actions.</p></div>
+          <div class="top-actions"><div class="search">Search KPI, SKU, category...</div><div class="chip">March 2026</div><div class="chip">Store Group A</div></div>
+        </div>
+        <div class="grid kpi-grid">
+          <div class="card pad kpi"><h3>Total Revenue</h3><div class="value">$2.4M</div><div class="delta"><span class="up">▲ 12.1%</span> vs last 30 days</div></div>
+          <div class="card pad kpi"><h3>Total Profit</h3><div class="value">$680K</div><div class="delta"><span class="down">▼ 4.8%</span> promotion impact detected</div></div>
+          <div class="card pad kpi"><h3>Inventory Value</h3><div class="value">$1.1M</div><div class="delta"><span class="warn">● 18 low stock risks</span></div></div>
+          <div class="card pad kpi"><h3>Forecast Accuracy</h3><div class="value">94%</div><div class="delta"><span class="up">▲ 3.2%</span> improved after model switch</div></div>
+        </div>
+        <div class="grid hero-grid">
+          <div class="card pad"><div class="section-title"><div><h3>Core Metrics & Insight Layer</h3><p>Revenue is rising, but margin is declining due to cannibalization between promoted products.</p></div><div class="tiny-badge">AI Insight Enabled</div></div><div class="chart"><svg class="line-svg" viewBox="0 0 800 240" preserveAspectRatio="none"><polyline fill="none" stroke="#7c5cff" stroke-width="4" points="20,190 80,170 140,154 200,140 260,146 320,122 380,112 440,118 500,95 560,88 620,76 680,62 740,50"/><polyline fill="none" stroke="#27d79b" stroke-width="4" points="20,210 80,202 140,192 200,184 260,188 320,176 380,166 440,170 500,156 560,158 620,154 680,148 740,144"/></svg><div class="legend"><span class="sales">Sales trend</span><span class="profit">Profit trend</span></div></div></div>
+          <div class="card pad"><div class="section-title"><div><h3>Priority Alerts</h3><p>Top anomalies requiring review today.</p></div><div class="tiny-badge">5 active</div></div><div class="alert-list"><div class="alert"><div class="alert-head"><h4>Bakery margin decline</h4><span class="pill red">High</span></div><p>New snack pack promotion reduced high-margin bread sales by 18% and lowered category margin.</p></div><div class="alert"><div class="alert-head"><h4>Stockout risk on tomatoes</h4><span class="pill orange">Warning</span></div><p>Predicted stockout in 2 days. Complementary basket items may also lose demand.</p></div><div class="alert"><div class="alert-head"><h4>Model update recommended</h4><span class="pill purple">Forecast</span></div><p>Holt-Winters performed better than ARIMA for seasonal beverage demand.</p></div></div><div class="actions"><button class="btn primary">Open Diagnostics</button><button class="btn">Review Forecast</button></div></div>
+        </div>
+      </section>
+
+      <section id="sku" class="pages">
+        <div class="topbar">
+          <div><h2>SKU & Master Data Management</h2><p>Create, edit, classify, and manage product records and capacities.</p></div>
+          <div class="top-actions"><div class="search">Search SKU code or product name...</div><button class="btn primary">Create New SKU</button></div>
+        </div>
+        <div class="grid double-grid">
+          <div class="card pad"><div class="section-title"><div><h3>SKU List</h3><p>Master data overview with category, pricing, and stock fields.</p></div><div class="tiny-badge">1,248 SKUs</div></div><table><thead><tr><th>SKU</th><th>Product</th><th>Brand</th><th>Category</th><th>Cost</th><th>Price</th><th>Stock</th></tr></thead><tbody><tr><td>SKU-1001</td><td>Organic Milk 1L</td><td>MilkCo</td><td>Dairy</td><td>14.5</td><td>20.0</td><td>1240</td></tr><tr><td>SKU-1042</td><td>Whole Wheat Bread</td><td>BreadX</td><td>Bakery</td><td>5.2</td><td>8.0</td><td>890</td></tr><tr><td>SKU-2105</td><td>Chicken Breast 500g</td><td>FarmFresh</td><td>Meat</td><td>22.3</td><td>30.0</td><td>450</td></tr><tr><td>SKU-3891</td><td>Tomatoes 1kg</td><td>Fresh</td><td>Vegetables</td><td>4.0</td><td>7.0</td><td>12</td></tr></tbody></table></div>
+          <div class="card pad"><div class="section-title"><div><h3>Create / Edit SKU</h3><p>Basic information, pricing, and capacity settings.</p></div><div class="tiny-badge">Editable form</div></div><div class="form-grid"><input class="field" placeholder="SKU Code"/><input class="field" placeholder="Product Name"/><input class="field" placeholder="Brand"/><select class="select"><option>Category</option><option>Dairy</option><option>Bakery</option></select><input class="field" placeholder="Buying Price"/><input class="field" placeholder="Selling Price"/><input class="field" placeholder="Shelf Capacity"/><input class="field" placeholder="Storage Capacity"/></div><div class="note" style="margin-top:16px;"><p><strong>Info:</strong> Changes in SKU attributes may affect forecasting, basket analysis, and diagnostic insights.</p></div><div class="actions"><button class="btn primary">Save SKU</button><button class="btn">Copy Existing SKU</button></div></div>
+        </div>
+      </section>
+
+      <section id="inventory" class="pages">
+        <div class="topbar">
+          <div><h2>Inventory & Stock Tracking</h2><p>Track stock levels, warehouse capacity usage, and stockout patterns.</p></div>
+          <div class="top-actions"><div class="chip">Warehouse A</div><div class="chip">Last 30 days</div></div>
+        </div>
+        <div class="grid kpi-grid">
+          <div class="card pad kpi"><h3>Total SKUs</h3><div class="value">1,248</div><div class="delta"><span class="up">▲ 32 new</span> last 30 days</div></div>
+          <div class="card pad kpi"><h3>Warehouse Util.</h3><div class="value">78%</div><div class="delta"><span class="up">▲ 2.1%</span> vs last month</div></div>
+          <div class="card pad kpi"><h3>Shelf Util.</h3><div class="value">85%</div><div class="delta"><span class="warn">● crowded zones</span></div></div>
+          <div class="card pad kpi"><h3>Stockouts</h3><div class="value">23</div><div class="delta"><span class="down">▼ 5 items</span> last 30 days</div></div>
+        </div>
+        <div class="grid double-grid">
+          <div class="card pad"><div class="section-title"><div><h3>Warehouse Capacity Usage</h3><p>Category-level space occupancy.</p></div><div class="tiny-badge">Space management</div></div><div class="progress"><div class="bar-row"><span>Dairy</span><div class="bar"><div class="fill" style="width:86%;background:#ff6b6b"></div></div><span>86%</span></div><div class="bar-row"><span>Meat</span><div class="bar"><div class="fill" style="width:73%;background:#ffb347"></div></div><span>73%</span></div><div class="bar-row"><span>Vegetables</span><div class="bar"><div class="fill" style="width:65%;background:#27d79b"></div></div><span>65%</span></div><div class="bar-row"><span>Bakery</span><div class="bar"><div class="fill" style="width:54%;background:#63a7ff"></div></div><span>54%</span></div><div class="bar-row"><span>Beverages</span><div class="bar"><div class="fill" style="width:41%;background:#7c5cff"></div></div><span>41%</span></div></div></div>
+          <div class="card pad"><div class="section-title"><div><h3>Stockout History</h3><p>Pattern of critical availability issues over time.</p></div><div class="tiny-badge">Risk tracking</div></div><div class="chart small"><svg class="line-svg" viewBox="0 0 800 180" preserveAspectRatio="none"><polyline fill="none" stroke="#ff6b6b" stroke-width="4" points="20,140 70,120 120,130 170,90 220,70 270,95 320,45 370,68 420,35 470,75 520,52 570,98 620,72 670,88 720,64"/></svg><div class="legend"><span class="stock">Stockout incidents</span></div></div><table><thead><tr><th>SKU</th><th>Product</th><th>Current</th><th>Min</th><th>Status</th></tr></thead><tbody><tr><td>SKU-3891</td><td>Tomatoes 1kg</td><td>12</td><td>50</td><td><span class="status risk">Critical</span></td></tr><tr><td>SKU-5520</td><td>Chicken Thigh 1kg</td><td>28</td><td>40</td><td><span class="status warning">Low</span></td></tr><tr><td>SKU-7710</td><td>Milk 500ml</td><td>35</td><td>60</td><td><span class="status warning">Low</span></td></tr></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="analytics" class="pages">
+        <div class="topbar">
+          <div><h2>Advanced Analytics</h2><p>Cannibalization, basket analysis, diagnostics, and actionable recommendations.</p></div>
+          <div class="top-actions"><div class="chip">Analytics workspace</div></div>
+        </div>
+        <div class="tabs"><div class="tab active">Cannibalization</div><div class="tab">Basket Analysis</div><div class="tab">Diagnostics</div></div>
+        <div class="grid triple-grid">
+          <div class="card pad"><div class="section-title"><div><h3>Cannibalization Events</h3><p>Detected demand transfer events and their profit effect.</p></div><div class="tiny-badge">2 critical</div></div><div class="stack"><div class="list-card"><h4>Event #1 — SKU-9920 vs SKU-1042</h4><div class="meta">New granola variant reduced classic bread sales after promotion launch.</div><div class="impact"><div>Sales impact: <span class="down">-18%</span></div><div>Net profit: <span class="down">-$2,340</span></div><div>Confidence: 89%</div></div></div><div class="list-card"><h4>What this means</h4><div class="meta">The new product is shifting purchases away from a more profitable core item.</div></div></div></div>
+          <div class="card pad map-card"><div class="section-title" style="position:absolute;top:18px;left:18px;right:18px;"><div><h3>Relationship Map</h3><p>Linked products and demand-transfer strength.</p></div></div><div class="connector c1"></div><div class="connector c2"></div><div class="connector c3"></div><div class="bubble b1">SKU-9920<span>New Granola</span></div><div class="bubble b2">SKU-1042<span>Bread</span></div><div class="bubble b3">SKU-1050<span>Butter</span></div></div>
+          <div class="card pad"><div class="section-title"><div><h3>Diagnostic & Action</h3><p>Problem → impact → response</p></div><div class="tiny-badge">High impact</div></div><div class="list-card"><h4>Root Cause</h4><div class="meta">Promotion depth on SKU-9920 shifted purchases away from the higher-margin core item.</div></div><div class="sim-box"><div class="sim-row"><span>If discount reduced by 5%</span><strong class="up">Profit +8%</strong></div><div class="sim-row"><span>If bundled with bread</span><strong class="up">Cross-sell +15%</strong></div><div class="sim-row"><span>If no action is taken</span><strong class="down">Margin forecast -7%</strong></div></div><div class="actions"><button class="btn primary">Apply Suggestion</button><button class="btn">Simulate Scenario</button></div></div>
+        </div>
+        <div class="grid double-grid">
+          <div class="card pad"><div class="section-title"><div><h3>Basket Analysis</h3><p>Frequently co-purchased product groups.</p></div><div class="tiny-badge">Association rules</div></div><div class="stack"><div class="list-card"><h4>Breakfast Basket</h4><div class="meta">Milk, Bread, Eggs, Cheese</div><div class="impact"><div>Support: 340 baskets/month</div><div>Confidence: 82%</div></div></div><div class="list-card"><h4>Salad Ingredients</h4><div class="meta">Tomatoes, Cucumber, Olives, Olive Oil</div><div class="impact"><div>Support: 280 baskets/month</div><div>Confidence: 76%</div></div></div><div class="list-card"><h4>Stockout Basket Impact</h4><div class="meta">Tomatoes stockout may reduce complementary sales by an estimated $4,620.</div></div></div></div>
+          <div class="card pad"><div class="section-title"><div><h3>KPI Diagnostics</h3><p>Detected anomalies and recommended actions.</p></div><div class="tiny-badge">Root-cause analysis</div></div><div class="alert-list"><div class="alert"><div class="alert-head"><h4>Bakery category profit margin</h4><span class="pill red">High</span></div><p>Status: Declining | Change: 15% → 12%</p></div><div class="alert"><div class="alert-head"><h4>Daily inventory turnover rate</h4><span class="pill orange">Medium</span></div><p>Status: Slow | Change: 8.2 → 5.1</p></div><div class="note"><p><strong>Recommended actions:</strong> Review pricing, create cross-sell promotion, separate shelf placement.</p></div></div></div>
+        </div>
+      </section>
+
+      <section id="forecasting" class="pages">
+        <div class="topbar">
+          <div><h2>Forecasting & Promotions</h2><p>Sales forecasting, algorithm selection, and promotion impact analysis.</p></div>
+          <div class="top-actions"><div class="chip">SKU-1001</div><div class="chip">Forecast horizon: 30 days</div></div>
+        </div>
+        <div class="grid double-grid">
+          <div class="card pad"><div class="section-title"><div><h3>Sales Forecast</h3><p>Predicted sales trend for selected SKU.</p></div><div class="tiny-badge">Forecast view</div></div><div class="chart tall"><svg class="line-svg" viewBox="0 0 800 300" preserveAspectRatio="none"><polyline fill="none" stroke="#7c5cff" stroke-width="4" points="20,240 90,200 160,215 230,160 300,178 370,132 440,98 510,116 580,78 650,88 720,60"/><polyline fill="none" stroke="#63a7ff" stroke-dasharray="10 8" stroke-width="4" points="510,116 580,108 650,100 720,94 780,86"/></svg><div class="legend"><span class="sales">Historical sales</span><span class="forecast">Forecast</span></div></div><div class="note" style="margin-top:14px;"><p><strong>Algorithm recommendation:</strong> Holt-Winters suggested over ARIMA because 2.8% vs 12.5% seasonal pattern was detected.</p></div></div>
+          <div class="card pad"><div class="section-title"><div><h3>Algorithm Library</h3><p>Models and suitability explanations.</p></div><div class="tiny-badge">Explainable selection</div></div><div class="stack"><div class="list-card"><h4>ARIMA</h4><div class="meta">Best for trend-focused data</div></div><div class="list-card"><h4>Holt-Winters</h4><div class="meta">Best for seasonal patterns</div></div><div class="list-card"><h4>Prophet</h4><div class="meta">Useful for pattern shifts and holidays</div></div><div class="list-card"><h4>XGBoost</h4><div class="meta">Best for complex interactions</div></div></div></div>
+        </div>
+        <div class="card pad" style="margin-top:18px;"><div class="section-title"><div><h3>Promotion Impact Table</h3><p>Planned and active campaigns with expected sales effect.</p></div><div class="tiny-badge">Promotion planner</div></div><table><thead><tr><th>Promotion</th><th>Type</th><th>Included SKUs</th><th>Start</th><th>End</th><th>Sales Impact</th><th>Status</th></tr></thead><tbody><tr><td>P-12</td><td>20% discount</td><td>SKU-1001, SKU-1043</td><td>Mar 10</td><td>Mar 20</td><td class="up">+23%</td><td><span class="status normal">Active</span></td></tr><tr><td>P-13</td><td>Buy 2 get 1</td><td>SKU-1800, SKU-6601</td><td>Mar 15</td><td>Mar 25</td><td class="up">+31%</td><td><span class="status normal">Active</span></td></tr><tr><td>P-14</td><td>Free shipping</td><td>All categories</td><td>Mar 20</td><td>Mar 30</td><td class="up">+12.4%</td><td><span class="status warning">Planned</span></td></tr></tbody></table><div class="actions"><button class="btn primary">Create Promotion</button><button class="btn">Run Impact Simulation</button></div></div>
+      </section>
+
+      <section id="notifications" class="pages">
+        <div class="topbar">
+          <div><h2>Notifications Center</h2><p>Centralized alerts for anomalies, stockouts, recommendations, and system updates.</p></div>
+          <div class="top-actions"><div class="chip">12 unread</div><div class="chip">Today</div></div>
+        </div>
+        <div class="grid double-grid">
+          <div class="card pad">
+            <div class="section-title"><div><h3>Priority Notifications</h3><p>Critical operational messages requiring attention.</p></div><div class="tiny-badge">Real-time feed</div></div>
+            <div class="alert-list">
+              <div class="alert"><div class="alert-head"><h4>Critical stockout risk</h4><span class="pill red">Urgent</span></div><p>SKU-3891 is expected to run out within 2 days. Complementary basket items may also lose demand.</p></div>
+              <div class="alert"><div class="alert-head"><h4>Cannibalization detected</h4><span class="pill orange">Review</span></div><p>A promotion on SKU-9920 is reducing sales of SKU-1042 by 18%.</p></div>
+              <div class="alert"><div class="alert-head"><h4>New recommendation available</h4><span class="pill purple">Action</span></div><p>The system suggests reducing discount depth and creating a bundle campaign.</p></div>
+            </div>
+          </div>
+          <div class="card pad">
+            <div class="section-title"><div><h3>Notification Preferences</h3><p>Customize who receives what kind of alert.</p></div><div class="tiny-badge">Settings shortcut</div></div>
+            <div class="stack">
+              <div class="list-card"><h4>Email Alerts</h4><div class="meta">Daily KPI summaries and major anomalies.</div></div>
+              <div class="list-card"><h4>In-App Warnings</h4><div class="meta">Displayed instantly for stockouts, forecast drops, or model changes.</div></div>
+              <div class="list-card"><h4>Role-Specific Notifications</h4><div class="meta">Executives receive summaries, while managers get operational details.</div></div>
+            </div>
+            <div class="actions"><button class="btn primary">Mark All as Read</button><button class="btn">Manage Preferences</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="settings" class="pages">
+        <div class="topbar">
+          <div><h2>System Settings</h2><p>Configure user roles, thresholds, UI preferences, and analytics behavior.</p></div>
+          <div class="top-actions"><div class="chip">Admin only</div></div>
+        </div>
+        <div class="grid double-grid">
+          <div class="card pad">
+            <div class="section-title"><div><h3>General Settings</h3><p>Adjust dashboard defaults and system preferences.</p></div><div class="tiny-badge">Configuration</div></div>
+            <div class="form-grid">
+              <select class="select"><option>Default Time Range</option><option>Last 7 days</option><option>Last 30 days</option></select>
+              <select class="select"><option>Default Warehouse</option><option>Warehouse A</option><option>Warehouse B</option></select>
+              <select class="select"><option>Default Language</option><option>English</option><option>Turkish</option></select>
+              <select class="select"><option>Dashboard Theme</option><option>Dark</option><option>Light</option></select>
+            </div>
+            <div class="actions"><button class="btn primary">Save Preferences</button></div>
+          </div>
+          <div class="card pad">
+            <div class="section-title"><div><h3>Threshold & Alert Rules</h3><p>Define KPI boundaries and trigger conditions.</p></div><div class="tiny-badge">Rule engine</div></div>
+            <div class="stack">
+              <div class="list-card"><h4>Stockout Alert Threshold</h4><div class="meta">Trigger warning when current stock falls below 20% of minimum level.</div></div>
+              <div class="list-card"><h4>Forecast Accuracy Warning</h4><div class="meta">Notify analysts when model accuracy drops below 90%.</div></div>
+              <div class="list-card"><h4>Margin Decline Alert</h4><div class="meta">Create diagnostics if category margin decreases by more than 5%.</div></div>
+            </div>
+            <div class="actions"><button class="btn primary">Update Rules</button><button class="btn">Reset Defaults</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="help" class="pages">
+        <div class="topbar">
+          <div><h2>Help & Education</h2><p>In-app guides, tooltips, and AI-assisted help for non-technical users.</p></div>
+          <div class="top-actions"><div class="chip">Guided Mode On</div></div>
+        </div>
+        <div class="grid double-grid">
+          <div class="card pad"><div class="section-title"><div><h3>Quick Start Guides</h3><p>Learning paths by feature and difficulty.</p></div><div class="tiny-badge">Education center</div></div><div class="stack"><div class="list-card"><h4>SKU creation and management</h4><div class="meta">5 steps | 8 min <span class="pill green" style="margin-left:8px;">Beginner</span></div></div><div class="list-card"><h4>Stock tracking and alert settings</h4><div class="meta">4 steps | 6 min <span class="pill green" style="margin-left:8px;">Beginner</span></div></div><div class="list-card"><h4>Reading cannibalization reports</h4><div class="meta">6 steps | 12 min <span class="pill orange" style="margin-left:8px;">Intermediate</span></div></div><div class="list-card"><h4>Forecast algorithm selection</h4><div class="meta">7 steps | 15 min <span class="pill purple" style="margin-left:8px;">Advanced</span></div></div><div class="list-card"><h4>Diagnostic analysis and action plan</h4><div class="meta">8 steps | 20 min <span class="pill purple" style="margin-left:8px;">Advanced</span></div></div></div></div>
+          <div class="card pad"><div class="section-title"><div><h3>AI Assistant</h3><p>Ask the system to explain charts, KPI changes, and recommendations.</p></div><div class="tiny-badge">Conversational help</div></div><div class="assistant"><div class="msg user">Why is bakery category margin declining?</div><div class="msg ai">Because a newly promoted granola product reduced demand for a higher-margin bread item. The estimated demand transfer is 18%.</div><div class="msg ai">Suggested next steps: reduce discount depth, create a bundle, or simulate a new promotion scenario.</div></div><div class="input-row"><input type="text" placeholder="Ask your question..."/><button class="btn primary">Send</button></div><div class="note" style="margin-top:14px;"><p><strong>Tooltip example:</strong> MAPE = Mean Absolute Percentage Error. Lower MAPE indicates better forecasting performance.</p></div></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('.nav button');
+    const pages = document.querySelectorAll('.pages');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        pages.forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.page).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
